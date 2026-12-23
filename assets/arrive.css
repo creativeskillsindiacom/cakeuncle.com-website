@@ -1,0 +1,22 @@
+/* The opening: a film the scroll plays, from the rooftops to the inside of the cake. It then parts in two and the slider is underneath. */
+#arrive{--L:calc(6.1*var(--H));position:relative;z-index:6;height:var(--L);pointer-events:none}
+#story{margin-top:calc(-1.9*var(--H))}            /* the slider waits underneath for the last .9 of a screen */
+#heropin{height:calc(1.9*var(--H))}
+#heropin>#hero{position:sticky;top:0}
+#ar{position:sticky;top:0;height:var(--H);overflow:hidden;color:var(--ink)}
+#ar canvas{position:absolute;left:0;top:0;width:100%;height:100%;background:#3a2050;will-change:transform}
+#ar-a{clip-path:inset(0 50% 0 0)}#ar-b{clip-path:inset(0 0 0 50%)}
+.pt #ar-a{clip-path:inset(47% 0 0 0)}.pt #ar-b{clip-path:inset(0 0 53% 0)}
+#ar::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(23,10,28,.62),rgba(23,10,28,0) 58%),linear-gradient(0deg,rgba(23,10,28,.45),rgba(23,10,28,0) 40%);opacity:var(--sh,1)}
+.pt #ar::after{background:linear-gradient(0deg,rgba(23,10,28,.82),rgba(23,10,28,0) 50%)}
+#ar::before{content:"";position:absolute;z-index:1;inset:0 0 auto;height:max(130px,calc(170*var(--u)));background:linear-gradient(rgba(23,10,28,.78),rgba(23,10,28,.5) 45%,rgba(23,10,28,0));opacity:var(--top,1)}
+.ar-t{position:absolute;z-index:2;left:calc(100*var(--u));bottom:calc(92*var(--u));opacity:0;visibility:hidden}
+.ar-t b{display:block;font-weight:400;font-size:calc(112*var(--u));line-height:.96;letter-spacing:-.018em}
+.ar-t span{display:block;margin-top:calc(20*var(--u));font:500 max(15px,calc(20*var(--u)))/1.4 Jost,sans-serif}
+.pt .ar-t{left:24px;right:24px;bottom:104px}.pt .ar-t b{font-size:clamp(48px,15vw,112px)}
+#skip{position:absolute;z-index:3;right:calc(126*var(--u));bottom:calc(34*var(--u));min-height:44px;padding:0 20px;border-radius:999px;background:rgba(23,10,28,.78);font:600 max(14px,calc(16*var(--u)))/1 Jost,sans-serif;color:var(--ink);transition:background .3s,color .3s;pointer-events:auto}
+#skip:hover{background:var(--ink);color:var(--night)}
+.pt #skip{left:24px;right:auto;bottom:20px}
+/* no film: straight to the slider */
+.noarrive #arrive{display:none}.noarrive #story{margin-top:0}.noarrive #heropin{height:var(--H)}
+@media (prefers-reduced-motion:reduce){#arrive{display:none}#story{margin-top:0}#heropin{height:var(--H)}}

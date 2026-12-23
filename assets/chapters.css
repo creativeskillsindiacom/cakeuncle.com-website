@@ -1,0 +1,11 @@
+/* The three chapters on the home page that lead into the other pages: #inside, #cab and #office */
+#inside canvas{z-index:3}#inside .hero-copy{z-index:4}#inside .pane{z-index:2}#inside .say{z-index:1}#inside .big{font-size:calc(118*var(--u));white-space:nowrap}
+#inside .st{--cloth:#A9D3C2}#inside .hero-copy{color:var(--ink)}
+#trays{position:absolute;z-index:1;--t:min(20vw,33vh);width:calc(var(--t)*2.24);left:calc(72% - var(--t)*1.12);top:calc(54% - var(--t)*1.06);display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--t)*.1) calc(var(--t)*.24);list-style:none}
+#trays li{text-align:center;font-size:max(16px,calc(24*var(--u)));line-height:1.2;color:#2A1033;will-change:transform}
+#trays img{display:block;width:100%;height:auto;aspect-ratio:420/330;object-fit:contain;filter:drop-shadow(0 .5em .4em rgba(42,16,51,.28));margin-bottom:.25em}
+.sc .btn.ink{background:#2A1033;border-color:#2A1033;color:#FBF1EA}.sc .btn.ink:hover{background:#8A1F52;border-color:#8A1F52}
+#office .shot{width:min(72vw,128vh);left:calc(69% - min(36vw,64vh));top:calc(54% - min(20.25vw,36vh))}
+.pt #inside .big{font-size:min(16.4vw,calc(var(--H)*.076))}
+.pt #trays{--t:min(39vw,20vh);left:calc(50% - var(--t)*1.12);top:auto;bottom:calc(var(--H)*.09)}.pt #trays li{font-size:clamp(14px,4vw,22px)}
+.pt #office .shot{width:min(124vw,80vh);left:calc(50% - min(62vw,40vh));top:calc(70% - min(34.9vw,22.5vh))}

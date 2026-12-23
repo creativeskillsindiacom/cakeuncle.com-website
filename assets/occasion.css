@@ -1,0 +1,55 @@
+/* What is it for, a few questions, then packing. It sits on the same tablecloth as the builder. */
+#occasion{--m:min(1vw,calc((100vh - 72px)*.017778));--g:var(--m);--ck:#2A1033;--pk:#C22E6A;--paper:#FFF6EF;
+  position:relative;z-index:5;min-height:100vh;padding:72px 0 0;overflow:hidden;color:var(--ck);display:grid;place-items:center;isolation:isolate;font-family:Jost,sans-serif;
+  background:radial-gradient(ellipse 70% 70% at 50% 52%,rgba(255,255,255,.5),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 calc(4.2*var(--g)),transparent 0 calc(8.4*var(--g))),repeating-linear-gradient(rgba(255,255,255,.26) 0 calc(4.2*var(--g)),transparent 0 calc(8.4*var(--g))),var(--cloth,#A9D3C2);transition:background-color .6s}
+#occasion h2{font:400 calc(5.4*var(--m))/1 Castoro,serif;letter-spacing:-.01em;outline:0;text-wrap:balance}
+#occasion :focus-visible{outline:3px solid var(--pk);outline-offset:3px}#occasion h2:focus-visible{outline:0}
+#oc{width:min(calc(94*var(--m)),calc(100vw - 48px))}
+.oc-s{display:none}[data-step=pick] .oc-pick,[data-step=ask] .oc-ask,[data-step=pack] .oc-pack{display:grid}
+@media (prefers-reduced-motion:no-preference){.oc-pick,.oc-ask{animation:ocin .5s cubic-bezier(.22,1,.36,1)}}
+@keyframes ocin{from{opacity:0;transform:translateY(30px)}}
+
+.oc-pick{justify-items:center;text-align:center}
+.oc-pick>p{margin:calc(1.6*var(--m)) 0 calc(4.4*var(--m));font:400 max(16px,calc(1.5*var(--m)))/1.4 Castoro,serif}
+.oc-cards{display:grid;grid-template-columns:repeat(6,1fr);gap:calc(1.4*var(--m));width:100%}
+.oc-cards button{display:flex;flex-direction:column;align-items:center;gap:.35em;padding:0 0 .6em;border-radius:calc(1.4*var(--m));color:inherit;text-align:center}
+.oc-cards .pic{position:relative;display:grid;align-items:end;justify-items:center;width:100%;height:calc(18*var(--m));margin-bottom:calc(1*var(--m))}
+.oc-cards .pic::before{content:"";position:absolute;inset:auto 0 calc(-.6*var(--m));margin:auto;width:calc(13.4*var(--m));aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 .5em 1em rgba(42,16,51,.12);transition:background .25s}
+.oc-cards img{position:relative;width:calc(11.4*var(--m));height:auto;filter:drop-shadow(0 .5em .5em rgba(42,16,51,.28));transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.oc-cards [data-o=chocolate] img{width:calc(10*var(--m))}
+.oc-cards b{font:400 max(20px,calc(2*var(--m)))/1.1 Castoro,serif}.oc-cards small{font:400 max(13px,calc(1.1*var(--m)))/1.3 Jost,sans-serif;padding:0 .4em;text-wrap:balance}
+.oc-cards [aria-pressed=true] .pic::before{background:#FFD0DF}
+@media (hover:hover){.oc-cards button:hover img{transform:translateY(-8%) rotate(-2deg)}.oc-cards button:hover .pic::before{background:#FFE3EC}}
+
+.oc-ask{grid-template-columns:1fr 1fr;gap:calc(5*var(--m));align-items:center}
+.oc-ask .pic{position:relative;display:grid;place-items:end center;height:calc(40*var(--m))}
+.oc-ask .pic::before{content:"";position:absolute;bottom:0;width:calc(37*var(--m));aspect-ratio:1;border-radius:50%;background:var(--paper);box-shadow:0 1em 2em rgba(42,16,51,.12)}
+.oc-ask .pic img{position:relative;display:block;max-width:calc(31*var(--m));max-height:calc(37*var(--m));width:auto;height:calc(36*var(--m));object-fit:contain;object-position:50% 100%;margin-bottom:calc(3*var(--m));filter:drop-shadow(0 1em 1em rgba(42,16,51,.28))}
+.oc-ask h2{margin-bottom:calc(2*var(--m));font-size:calc(4.6*var(--m))}
+.oc-ask form{display:flex;flex-wrap:wrap;gap:max(12px,calc(1.2*var(--m)));max-width:520px}
+.oc-ask label{flex:1 1 100%}.oc-ask label:first-child:has(+.sm){flex:1 1 60%}.oc-ask label.sm{flex:1 1 22%}
+.oc-ask form>p{flex:1 1 100%;font:400 max(15px,calc(1.15*var(--m)))/1.45 Jost,sans-serif}
+.oc-btns{display:flex;flex-wrap:wrap;align-items:center;gap:.4em 1em}
+
+.oc-pack{grid-template-columns:1fr 1.45fr;gap:calc(2*var(--m));align-items:center;min-height:calc(100vh - 72px)}
+.oc-end{margin-top:1.3em;visibility:hidden;opacity:0;transform:translateY(16px);transition:.5s}.packed .oc-end{visibility:visible;opacity:1;transform:none}
+.oc-end p{max-width:26em;margin-bottom:1.3em;font:400 max(16px,calc(1.5*var(--m)))/1.45 Castoro,serif}
+#pack-box{--b:min(calc(50*var(--m)),50vw);position:relative;width:var(--b);margin:calc(var(--b)*.12) calc(var(--b)*.05) 0 0;justify-self:end;will-change:transform}
+
+/* the lid, ribbons, bow and tag; also used by the box that goes home */
+.pbox .lid{position:absolute;inset:0;z-index:400;filter:drop-shadow(0 1em 1em rgba(42,16,51,.28))}
+.k-tag{position:absolute;z-index:2;width:0;height:0;transform-origin:0 0}
+.k-tag i{position:absolute;left:-1px;top:0;width:2px;height:calc(var(--b)*.085);background:#FFF6EF}
+.k-tag p{position:absolute;left:calc(var(--b)*-.115);top:calc(var(--b)*.075);width:calc(var(--b)*.23);min-height:calc(var(--b)*.15);display:grid;align-content:center;gap:.2em;padding:calc(var(--b)*.026) calc(var(--b)*.01) calc(var(--b)*.014);text-align:center;color:#2A1033;background:radial-gradient(circle at 50% calc(var(--b)*.012),#5a2870 calc(var(--b)*.005),transparent calc(var(--b)*.0055)),#FFF6EF;border-radius:calc(var(--b)*.012);clip-path:polygon(22% 0,78% 0,100% 20%,100% 100%,0 100%,0 20%)}
+.k-tag span{font:italic 400 calc(var(--b)*.0245)/1.15 Castoro,serif;color:#B3245F}.k-tag b{font:400 calc(var(--b)*.039*var(--fs,1))/1.05 Castoro,serif;overflow-wrap:anywhere}.k-tag b:empty{display:none}
+
+.pt #occasion{--m:1vw;min-height:0;padding:96px 0 48px;display:block;place-items:normal}
+.pt #oc{width:auto;padding:0 24px}
+.pt #occasion h2{font-size:clamp(42px,12vw,84px)}
+.pt .oc-pick{justify-items:start;text-align:left}.pt .oc-pick>p{margin:14px 0 26px;font-size:max(17px,2.4vw)}
+.pt .oc-cards{grid-template-columns:1fr 1fr;gap:26px 14px}.pt .oc-cards .pic{height:46vw}.pt .oc-cards .pic::before{width:38vw}.pt .oc-cards img{width:31vw}.pt .oc-cards [data-o=chocolate] img{width:28vw}
+.pt .oc-cards b{font-size:max(23px,3.4vw)}.pt .oc-cards small{font-size:max(14px,2vw)}
+.pt .oc-ask{grid-template-columns:1fr;gap:20px}.pt .oc-ask .pic{height:50vw}.pt .oc-ask .pic::before{width:48vw}.pt .oc-ask .pic img{height:46vw;max-height:none;max-width:46vw;margin-bottom:3vw}
+.pt .oc-ask h2{font-size:clamp(36px,10vw,72px);margin-bottom:18px}.pt .oc-ask form{max-width:none;gap:14px}.pt .oc-ask label{font-size:15px}
+.pt .oc-pack{grid-template-columns:1fr;align-content:start;gap:0;min-height:calc(100vh - 150px)}.pt .oc-txt{display:contents}.pt .oc-pack h2{order:1}.pt #pack-box{order:2;--b:82vw;margin:24vw 0 0;justify-self:center}.pt .oc-end{order:3;margin-top:34px}
+.pt .oc-end p{font-size:max(17px,2.4vw)}

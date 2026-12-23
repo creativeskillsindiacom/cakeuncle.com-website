@@ -1,0 +1,55 @@
+/* Scenes shared by index.html, how-it-works.html and corporate.html. Moving between pages fades instead of blinking. */
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ================= the stories on How it works and Corporate =================
+   .sc is a tall section, .st its screen that stays put while the page scrolls, .say a line of the story (data-at="in out") */
+.sc{position:relative;height:calc(var(--n,3)*var(--H));z-index:5}
+.sc .st{position:sticky;top:0;height:var(--H);overflow:hidden;isolation:isolate}
+.sc.dark{background:var(--night);color:var(--ink)}.sc.dark .st{background:radial-gradient(ellipse 62% 72% at 62% 50%,var(--glow2,#4A1B55),var(--night))}
+.sc.lit{color:#2A1033}
+.sc canvas.film{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.sc .say{position:absolute;z-index:4;left:calc(90*var(--u));top:50%;width:min(44vw,calc(620*var(--u)));opacity:0;visibility:hidden;translate:0 -50%}
+.sc .say h2,.sc .say .h{font-weight:400;font-size:clamp(40px,calc(88*var(--u)),120px);line-height:1;letter-spacing:-.014em}
+.sc .say p{font-size:max(15px,calc(22*var(--u)));line-height:1.5;margin-top:calc(22*var(--u));max-width:24em}
+.sc .say .btn{margin-top:calc(28*var(--u))}
+.sc .say.r{left:calc(50% + 190*var(--u));width:calc(50vw - 226*var(--u))}
+.sc .say a:not(.btn){text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.sc .giant{position:absolute;z-index:1;left:0;right:0;top:50%;translate:0 -50%;text-align:center;white-space:nowrap;line-height:1;opacity:0;pointer-events:none}
+.sc .cloth{background:radial-gradient(ellipse 70% 70% at 50% 52%,rgba(255,255,255,.5),transparent),repeating-linear-gradient(90deg,rgba(255,255,255,.26) 0 calc(4.2*var(--g)),transparent 0 calc(8.4*var(--g))),repeating-linear-gradient(rgba(255,255,255,.26) 0 calc(4.2*var(--g)),transparent 0 calc(8.4*var(--g))),var(--cloth,#A9D3C2);--g:min(1vw,1.6vh)}
+.sc .pane{position:absolute;top:0;bottom:0;width:50.1%;will-change:transform}
+.sc .pl{left:0;background:radial-gradient(ellipse 75% 60% at 54% 56%,#FFD5E2,#F7A8C4 85%)}.sc .pr{right:0;width:50%;background:#2A1033}
+.sc .hero-copy{position:absolute;left:calc(100*var(--u));top:49%;transform:translateY(-50%)}
+.sc .hero-copy .pill{margin-top:calc(24*var(--u))}
+.sc .lab{position:absolute;z-index:4;display:flex;align-items:center;gap:10px;transform:translateY(-50%);font:500 max(11px,calc(19*var(--u)))/1 Jost,sans-serif;white-space:nowrap;opacity:0}
+.sc .lab i{display:block;height:1.5px;background:currentColor}
+.sc .shot{position:absolute;aspect-ratio:16/9;will-change:transform;z-index:2}
+.sc .shot>img{position:absolute;inset:0;width:100%;height:100%}
+.sc .warp{position:absolute;left:0;top:0;transform-origin:0 0;display:grid;place-items:center;white-space:nowrap;line-height:1;color:#8A1F52;pointer-events:none}
+.sc .cue{position:absolute;z-index:4;left:calc(50% + 100*var(--u));bottom:calc(40*var(--u));font:500 max(12px,calc(16*var(--u)))/1 Jost,sans-serif;display:flex;align-items:center;gap:12px;opacity:.85}
+.sc .cue svg{width:12px;height:22px;stroke:currentColor;stroke-width:1.6;animation:cue 1.8s ease-in-out infinite}@keyframes cue{50%{transform:translateY(6px)}}
+
+.pt .sc .st{--g:1vw}
+.pt .sc .pane{left:0;right:0;width:100%}.pt .sc .pr{top:0;bottom:auto;height:47%}.pt .sc .pl{top:46.9%;bottom:0}
+.pt .sc .hero-copy{left:24px;right:24px;top:74px;transform:none}
+.pt .sc .lbl{font-size:clamp(13px,3.6vw,17px)}
+.pt .sc .big{font-size:min(16.4vw,calc(var(--H)*.076));margin:8px 0 0 -3px}
+.pt .sc .copy{font-size:clamp(14px,3.85vw,17px);line-height:1.4;margin-top:10px}.pt .sc .copy br{display:none}
+.pt .sc .hero-copy .pill{margin-top:12px}
+.pt .sc .say,.pt .sc .say.r{left:24px;right:24px;width:auto;top:84px;translate:none}
+.pt .sc .say h2,.pt .sc .say .h{font-size:min(12.4vw,calc(var(--H)*.082))}
+.pt .sc .say p{font-size:clamp(15px,4.1vw,20px);line-height:1.4;margin-top:12px}
+.pt .sc .say .btn{margin-top:14px;height:44px}
+.pt .sc .lab{font-size:12px;gap:7px}
+.pt .sc .cue{left:24px;bottom:24px;color:#2A1033}
+@media (prefers-reduced-motion:reduce){.sc *{transition:none!important;animation:none!important}}
+
+
+/* ---------- used on more than one page: the cab, the visitor's company name ---------- */
+#cab .say{top:calc(96*var(--u));translate:none;width:min(60vw,calc(800*var(--u)))}
+#car{width:min(50vw,96vh);z-index:3;left:0;top:0}#car .wh{inset:auto;width:21%;height:auto;aspect-ratio:1;translate:-50% -50%}
+.pt #car{width:min(100vw,60vh)}
+.pt #cab .say{top:84px;width:auto}
+.brand{font-family:Castoro,serif;white-space:nowrap;line-height:1.1}
+#brand-l{display:block;width:min(100%,20em);margin-top:calc(26*var(--u));font:500 max(13px,calc(16*var(--u)))/1 Jost,sans-serif;color:var(--mus)}
+#brand{display:block;width:100%;margin-top:.5em;padding:.35em 0 .4em;background:none;border:0;border-bottom:2px solid currentColor;border-radius:0;color:var(--ink);font:400 max(22px,calc(32*var(--u)))/1.2 Castoro,serif}#brand::placeholder{color:var(--ink);opacity:.5}#brand:focus{outline:0;border-color:var(--ink)}
+.pt #brand-l{margin-top:14px}.pt #brand{font-size:24px}

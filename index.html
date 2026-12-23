@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cake Uncle | Cakes for every occasion in Chandigarh</title>
+<meta name="description" content="100% eggless cakes, baked from scratch in Chandigarh. Birthday, wedding, photo, kids, chocolate and fruit cakes. Pick up from CAPA, Sector 35, 10am to 10pm, every day.">
+<meta name="theme-color" content="#170A1C">
+<link rel="canonical" href="https://www.cakeuncle.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cake Uncle">
+<meta property="og:title" content="Cake Uncle | Cakes for every occasion in Chandigarh">
+<meta property="og:description" content="Birthday, wedding, photo, kids, chocolate and fruit cakes, 100% eggless and baked from scratch in Chandigarh.">
+<meta property="og:image" content="https://www.cakeuncle.com/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Bakery","name":"Cake Uncle","url":"https://www.cakeuncle.com/","image":"https://www.cakeuncle.com/assets/share.jpg","telephone":"+918874388780","email":"cakeunclechd@gmail.com","address":{"@type":"PostalAddress","streetAddress":"CAPA, Sector 35","addressLocality":"Chandigarh","addressCountry":"IN"},"openingHours":"Mo-Su 10:00-22:00","sameAs":["https://www.instagram.com/cakeunclechd/"]}
+</script>
+<style>@view-transition{navigation:auto}</style>
+<link rel="preload" href="fonts/castoro-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Castoro;font-style:normal;font-weight:400;font-display:block;src:url(fonts/castoro-regular.woff2) format("woff2")}
+@font-face{font-family:Castoro;font-style:italic;font-weight:400;font-display:block;src:url(fonts/castoro-italic.woff2) format("woff2")}
+@font-face{font-family:Jost;font-style:normal;font-weight:400 700;font-display:block;src:url(fonts/jost-variable.woff2) format("woff2")}
+
+
+:root{--night:#170A1C;--ink:#FBF1EA;--mus:#F7A8C4;--dark:#2A1033;--H:100vh;--u:min(calc(100vw / 1440),calc(var(--H) / 700));
+  /* colours of the cake being told; the script swaps them per cake */
+  --band:#170A1C;--light:#F9CFDC;--lightHi:#FCE3EA;--onLight:#2A1033;--word:#7A1F4B;--deep:#170A1C;--glow:#4A1B55;--accent:#F7A8C4}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);color-scheme:dark;scrollbar-color:#5a3a66 var(--night)}
+body{background:var(--night);color:var(--ink);font-family:Castoro,Georgia,serif;-webkit-font-smoothing:antialiased;overflow-x:clip;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer}
+svg{display:block;fill:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+
+.lbl{font:500 max(12px,calc(21*var(--u)))/1.2 Jost,sans-serif;white-space:nowrap}
+.big{font-weight:400;font-size:calc(150*var(--u));line-height:.9;letter-spacing:-.012em;margin:calc(14*var(--u)) 0 0 calc(-6*var(--u));text-transform:uppercase}
+.big span{display:block}
+.copy{font-size:max(14px,calc(21*var(--u)));line-height:1.5;margin-top:calc(20*var(--u))}
+.pill,.btn{display:inline-flex;align-items:center;gap:14px;height:max(40px,calc(52*var(--u)));padding:0 calc(30*var(--u));min-width:max-content;border:2px solid currentColor;border-radius:999px;font:600 max(13px,calc(17*var(--u)))/1 Jost,sans-serif;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
+.pill:hover{background:var(--ink);border-color:var(--ink);color:var(--night)}
+.btn svg{width:22px;height:12px;stroke:currentColor;stroke-width:1.6}
+.btn.fill{background:var(--mus);border-color:var(--mus);color:var(--dark)}
+.btn.fill:hover{background:var(--ink);border-color:var(--ink)}
+
+/* ---------- fixed chrome ---------- */
+#nav{position:fixed;z-index:20;top:0;left:0;right:0;height:max(60px,calc(72*var(--u)));padding:0 calc(36*var(--u)) 0 calc(64*var(--u));display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+#nav>*{pointer-events:auto}
+#logo img{display:block;height:max(30px,calc(44*var(--u)));width:auto;filter:brightness(0) invert(.96);transition:filter .35s}
+body.dk-l #logo img{filter:brightness(0)}
+.nr{display:flex;align-items:center;gap:calc(34*var(--u));color:var(--ink);transition:color .35s,opacity .35s,visibility .35s;font:600 max(12px,calc(15*var(--u)))/1 Jost,sans-serif}
+body.dk-r .nr{color:var(--onLight)}
+.nr>a:not(#order){padding:8px 0}.nr>a:not(#order):hover{text-decoration:underline;text-underline-offset:.4em}
+.nr.away:not(:focus-within){opacity:0;visibility:hidden}
+#nav.solid{background:var(--night)}
+#order{display:flex;align-items:center;height:max(36px,calc(44*var(--u)));padding:0 calc(24*var(--u));border:2px solid currentColor;border-radius:999px;white-space:nowrap;transition:background .3s,color .3s}
+#order:hover{background:var(--ink);color:var(--night)}
+#menu{width:28px;height:24px;padding:3px 0;display:none;flex-direction:column;justify-content:space-between}
+#menu i{display:block;height:2px;border-radius:1px;background:currentColor}
+@media (max-width:1120px){.nr>a:not(#order){display:none}#menu{display:flex}}   /* the links would cross onto the light half */
+#panel{position:fixed;z-index:19;left:0;top:60px;right:0;padding:10px 0;background:#2A1033}
+#panel a{display:block;padding:13px 24px;font-size:20px}
+#panel[hidden]{display:none}
+#chat{position:fixed;z-index:21;right:calc(30*var(--u));bottom:calc(26*var(--u));width:max(48px,calc(68*var(--u)));height:max(48px,calc(68*var(--u)));border-radius:50%;background:#25D366;box-shadow:0 6px 24px rgba(0,0,0,.18);display:grid;place-items:center;transition:background .3s}
+#chat:hover{background:var(--ink)}
+#chat svg{width:44%;height:44%;stroke:var(--dark);stroke-width:1.9;stroke-linejoin:round}
+#rail{position:fixed;z-index:8;left:calc(26*var(--u));top:0;height:var(--H);width:16px;color:var(--ink);transition:color .35s;pointer-events:none}
+body.dk-m #rail{color:var(--onLight)}
+#rail b{position:absolute;bottom:55%;left:0;writing-mode:vertical-rl;transform:rotate(180deg);font:500 max(11px,calc(14*var(--u)))/16px Jost,sans-serif;white-space:nowrap;transition:opacity .2s}
+#rail span{position:absolute;top:47.6%;left:7px;width:2px;height:calc(125*var(--u));background:color-mix(in srgb,currentColor 35%,transparent)}
+#rail span i{display:block;width:3px;height:8%;background:currentColor}
+#side{position:fixed;z-index:7;right:calc(36*var(--u));top:28%;height:36%;width:1px;background:rgba(251,241,234,.35);opacity:0;pointer-events:none}
+#side svg{position:absolute;left:50%;width:14px;height:14px;margin:-7px 0 0 -7px;fill:var(--ink)}
+
+/* ---------- the story ---------- */
+#stage{position:fixed;z-index:2;left:0;top:0;width:100vw;height:var(--H);pointer-events:none;will-change:transform}
+#story{position:relative}
+#hero{position:relative;height:var(--H);overflow:hidden;touch-action:pan-y}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on,.slide.out{visibility:visible}
+.pane{position:absolute;top:0;bottom:0;width:50.1%;will-change:transform}
+.pl{left:0}.pr{right:0;width:50%}
+[data-cake=chocolate] .pl{background:radial-gradient(ellipse 75% 60% at 54% 56%,#FFD5E2,#F7A8C4 85%)}
+[data-cake=chocolate] .pr{background:#2A1033}
+[data-cake=strawberry] .pl{background:radial-gradient(ellipse 75% 60% at 54% 50%,#FDF3EB,#F3D9C8 85%)}
+[data-cake=strawberry] .pr{background:#5A1012}
+[data-cake=black-forest] .pl{background:radial-gradient(ellipse 75% 60% at 54% 56%,#C3D2BB,#97AF94 85%)}
+[data-cake=black-forest] .pr{background:#10312A}
+.hero-copy{position:absolute;left:calc(100*var(--u));top:49%;transform:translateY(-50%)}
+.hero-copy .pill{margin-top:calc(24*var(--u))}
+.arr{position:absolute;z-index:4;top:50%;width:44px;height:44px;margin-top:-22px;display:grid;place-items:center}
+.arr svg{width:max(20px,calc(28*var(--u)));stroke:currentColor;stroke-width:2}
+.arr:hover svg{opacity:.6}
+#prev{left:calc(64*var(--u));color:var(--dark)}#next{right:calc(36*var(--u))}
+#tabs{position:absolute;z-index:4;left:calc(50% + 100*var(--u));bottom:calc(40*var(--u));display:flex;align-items:flex-end;gap:calc(20*var(--u));font:500 max(12px,calc(16*var(--u)))/1 Jost,sans-serif}
+#tabs button[data-go]{position:relative;min-width:calc(110*var(--u));padding:14px 0 6px;text-align:left;white-space:nowrap;opacity:.72;transition:opacity .3s}
+#tabs button[data-go]::before,#tabs i{content:"";position:absolute;top:0;left:0;width:100%;height:2px;background:currentColor;opacity:.35}
+#tabs i{opacity:1;transform:scaleX(0);transform-origin:0 50%}
+#tabs .on{opacity:1!important}
+#play{width:28px;height:28px;display:grid;place-items:center}
+#play svg{width:12px;height:12px;fill:currentColor}
+#band{height:calc(.58*var(--H));position:relative;background:var(--band)}
+#light{height:calc(1.19*var(--H));position:relative;color:var(--onLight);background:radial-gradient(ellipse 60% 55% at 40% 50%,var(--lightHi),var(--light) 70%)}
+.front{position:absolute;z-index:3}
+#band .front{left:calc(50% + 219*var(--u));top:calc(.05*var(--H));font-size:calc(52*var(--u));line-height:1.1}
+#light .cc{left:calc(50% + 219*var(--u));top:calc(.163*var(--H));width:calc(430*var(--u))}
+#light h2{font-weight:400;font-size:calc(104*var(--u));line-height:.95;letter-spacing:-.02em;color:var(--word)}
+#word{left:0;right:0;text-align:center;top:calc(.655*var(--H));transform:translateY(-50%);font-size:calc(1240*var(--u)/var(--n)/.7);line-height:1;color:var(--word);white-space:nowrap;opacity:0;pointer-events:none}
+#pin{height:calc(2.3*var(--H));position:relative;background:var(--deep)}
+#pin>div{position:sticky;top:0;height:var(--H);background:radial-gradient(ellipse 62% 72% at 56% 46%,var(--glow),var(--deep))}
+.rv{opacity:0;transform:translateY(calc(28*var(--u)));transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1s cubic-bezier(.22,1,.36,1)}
+.in .rv{opacity:1;transform:none}.rv:nth-child(2){transition-delay:.1s}
+#over{position:fixed;z-index:4;left:0;top:0;width:100vw;height:var(--H);pointer-events:none;will-change:transform}
+#t3{position:absolute;left:calc(90*var(--u));bottom:8.5%;font-size:calc(88*var(--u));line-height:1;letter-spacing:-.02em;opacity:0;white-space:nowrap}
+#cta{position:absolute;left:calc(90*var(--u));top:14%;opacity:0;visibility:hidden}
+#cta h2{font-weight:400;font-size:calc(96*var(--u));line-height:.98;letter-spacing:-.014em}
+#cta p{display:flex;flex-wrap:wrap;gap:12px 14px;margin-top:calc(26*var(--u))}
+#cta.on a,#cta.on button{pointer-events:auto}
+.lab{position:absolute;display:flex;align-items:center;gap:10px;transform:translateY(-50%);font:500 max(11px,calc(19*var(--u)))/1 Jost,sans-serif;white-space:nowrap;opacity:0}
+.lab i{display:block;height:1.5px;background:currentColor}
+
+/* ---------- every occasion ---------- */
+#range{position:relative;z-index:5;background:var(--night);min-height:min(100vh,62vw);overflow:hidden;padding-top:calc(90*var(--u))}
+#range .rt{position:relative;z-index:2;padding-left:calc(64*var(--u))}
+#range h2,#visit .h{font-weight:400;font-size:clamp(34px,4.6vw,72px);line-height:1.04}
+#range .btn{margin-top:24px}
+#plate{position:relative;width:min(100%,177.8vh);margin:calc(-170*var(--u)) auto 0;aspect-ratio:16/9}
+#plate>img{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 90%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 90%,#0000)}
+#plate>img+img{left:12.51%;top:40.03%;width:57.54%;height:57.54%;-webkit-mask:none;mask:none}
+.tag{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:600 max(9px,1.15vw)/1 Jost,sans-serif;white-space:nowrap}
+.tag i{display:block;width:1.5px;height:1.3vw;background:currentColor}
+
+/* ---------- visit ---------- */
+#visit{position:relative;z-index:5;background:#3F174C;padding:clamp(110px,12vw,170px) max(22px,calc(50vw - 646*var(--u))) clamp(110px,10vw,150px);display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(48px,7vw,120px)}
+#visit .p{font-size:clamp(17px,1.6vw,23px);line-height:1.4;max-width:24em;margin:22px 0 30px}
+#visit .v-wa{margin-bottom:26px}
+.v-tel{display:block;width:fit-content;font-size:clamp(28px,3.1vw,46px);line-height:1.35;color:var(--mus)}
+.v-tel:hover,#visit dd a:hover{color:var(--ink)}
+#visit dl{display:grid;gap:26px;align-content:end}
+#visit dt{font:600 14px/1 Jost,sans-serif;color:var(--mus);margin-bottom:8px}
+#visit dd{font-size:clamp(17px,1.4vw,21px);line-height:1.5}
+#visit dd a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+
+/* ---------- phones and portrait tablets (html.pt): the split turns sideways ---------- */
+.pt{--u:min(calc(100vw / 390),calc(var(--H) / 700))}
+.pt #nav{padding:0 16px 0 20px;height:60px}
+.pt .nr{gap:14px}.pt .nr>a:not(#order){display:none}.pt #menu{display:flex}
+.pt #order{padding:0 14px;height:36px;font-size:13px}.pt #logo img{height:32px}
+.arriving #rail{opacity:0!important}
+.pt #rail,.pt #side,.pt .arr,.pt #play{display:none}
+.pt .pane{left:0;right:0;width:100%}
+.pt .pr{top:0;bottom:auto;height:47%}.pt .pl{top:46.9%;bottom:0}
+.pt .hero-copy{left:24px;right:24px;top:74px;transform:none}
+.pt .lbl{font-size:clamp(13px,3.6vw,17px)}
+.pt .big{font-size:min(16.4vw,calc(var(--H)*.076));margin:8px 0 0 -3px}
+.pt .copy{font-size:clamp(14px,3.85vw,17px);line-height:1.4;margin-top:10px}
+.pt .pill{padding:0 20px;font-size:14px;height:42px}.pt .hero-copy .pill{margin-top:12px}
+.pt #tabs{left:24px;right:84px;bottom:22px;gap:12px;color:var(--dark);font-size:12px}
+.pt #tabs button[data-go]{flex:1;min-width:0}
+.pt #band .front{left:24px;top:calc(.04*var(--H));font-size:clamp(30px,8.6vw,56px)}
+.pt #light .cc{left:24px;right:24px;width:auto;top:calc(.08*var(--H))}
+.pt #light h2{font-size:clamp(56px,17vw,120px)}
+.pt #light .copy{max-width:min(24em,60vw)}
+.pt .lab{font-size:12px;gap:7px}
+.pt #word{font-size:calc(88vw/var(--n)/.7)}
+.pt #t3{left:24px;top:84px;bottom:auto;font-size:clamp(44px,13vw,100px)}
+.pt #cta{left:24px;right:24px;top:84px}
+.pt #cta h2{font-size:clamp(44px,13vw,100px)}
+.pt #chat{right:16px;bottom:16px;width:52px;height:52px}
+.pt #range{min-height:0;padding:84px 0 60px}.pt #range .rt{padding:0 24px}
+.pt #plate{width:104%;margin:20px -2% 0}
+.pt .tag i{height:7px}.pt .tag{gap:4px;font-size:clamp(8.5px,2.2vw,13px)}
+@media (max-width:820px){#visit{grid-template-columns:1fr;padding:96px 24px 110px;gap:44px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.rv{opacity:1;transform:none}#play{display:none}}
+</style>
+<link rel="stylesheet" href="assets/arrive.css?v=2">
+<link rel="stylesheet" href="assets/maker.css?v=12">
+<link rel="stylesheet" href="assets/occasion.css?v=5">
+<link rel="stylesheet" href="assets/story.css?v=7">
+<link rel="stylesheet" href="assets/scene.css?v=1">
+<link rel="stylesheet" href="assets/chapters.css?v=1">
+</head>
+<body class="dk-l">
+
+<header id="nav">
+  <a id="logo" href="#top" aria-label="Cake Uncle, back to top"><img src="assets/logo.png" alt="Cake Uncle" width="1019" height="245"></a>
+  <div class="nr"><a href="#range">Our cakes</a><a href="#make">Make your own</a><a href="how-it-works.html">How it works</a><a href="corporate.html">Corporate</a><a href="#visit">Visit us</a><a id="order" href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener" aria-label="Order now on WhatsApp">Order now</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="panel"><i></i><i></i><i></i></button></div>
+</header>
+<nav id="panel" aria-label="Menu" hidden><a href="#range">Our cakes</a><a href="#make">Make your own</a><a href="how-it-works.html">How it works</a><a href="corporate.html">Corporate</a><a href="#visit">Visit us</a><a href="https://www.instagram.com/cakeunclechd/" target="_blank" rel="noopener">Instagram</a></nav>
+<div id="rail" aria-hidden="true"><b></b><span><i></i></span></div>
+<div id="side" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 0l1.3 4.7L12 6 7.3 7.3 6 12 4.7 7.3 0 6l4.7-1.3z"/></svg></div>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main id="top">
+<section id="arrive" aria-label="The way to the shop">
+  <div id="ar">
+    <canvas id="ar-a" aria-hidden="true"></canvas><canvas id="ar-b" aria-hidden="true"></canvas>
+    <p class="ar-t"><b>Somebody<br>wants cake.</b><span>Sector 35, Chandigarh.<br>Scroll to come in.</span></p>
+    <p class="ar-t"><b>Follow<br>the light.</b></p>
+    <p class="ar-t"><b>Still<br>open.</b><span>Every day until 10pm.</span></p>
+    <p class="ar-t"><b>Don’t just<br>look at it.</b></p>
+    <p class="ar-t"><b>Get in.</b></p>
+    <button id="skip" type="button">Skip to the cakes</button>
+  </div>
+</section>
+<div id="story">
+  <div id="heropin"><section id="hero" aria-roledescription="carousel" aria-label="Our signature cakes">
+    <div class="slide" data-cake="chocolate">
+      <div class="pane pl"></div>
+      <div class="pane pr">
+        <div class="hero-copy">
+          <p class="lbl" data-rv>Chocolate drip cake</p>
+          <h1 class="big"><span data-rv>LET IT</span><span data-rv>DRIP</span></h1>
+          <p class="copy" data-rv>Vanilla sponge, whipped cream and strawberries,<br>finished with a slow pour of dark chocolate.</p>
+          <a class="pill" data-rv href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20the%20Chocolate%20drip%20cake." target="_blank" rel="noopener">Order this cake</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide" data-cake="strawberry">
+      <div class="pane pl"></div>
+      <div class="pane pr">
+        <div class="hero-copy">
+          <p class="lbl" data-rv>Strawberry shortcake</p>
+          <h2 class="big"><span data-rv>LET IT</span><span data-rv>POUR</span></h2>
+          <p class="copy" data-rv>Ripe strawberries, slowly melted into<br>a rich and velvety coulis.</p>
+          <a class="pill" data-rv href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20the%20Strawberry%20shortcake." target="_blank" rel="noopener">Order this cake</a>
+        </div>
+      </div>
+    </div>
+    <div class="slide" data-cake="black-forest">
+      <div class="pane pl"></div>
+      <div class="pane pr">
+        <div class="hero-copy">
+          <p class="lbl" data-rv>Black Forest cake</p>
+          <h2 class="big"><span data-rv>LET IT</span><span data-rv>SNOW</span></h2>
+          <p class="copy" data-rv>Dark chocolate sponge, cream and cherries,<br>under a flurry of chocolate curls.</p>
+          <a class="pill" data-rv href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20the%20Black%20Forest%20cake." target="_blank" rel="noopener">Order this cake</a>
+        </div>
+      </div>
+    </div>
+    <button class="arr" id="prev" aria-label="Previous cake"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M27 10H2M10 2 2 10l8 8"/></svg></button>
+    <button class="arr" id="next" aria-label="Next cake"><svg viewBox="0 0 28 20" aria-hidden="true"><path d="M1 10h25M18 2l8 8-8 8"/></svg></button>
+    <div id="tabs"><button data-go="0" aria-label="Show the Chocolate drip cake"><i></i>Chocolate</button><button data-go="1" aria-label="Show the Strawberry shortcake"><i></i>Strawberry</button><button data-go="2" aria-label="Show the Black Forest cake"><i></i>Black Forest</button><button id="play" aria-label="Pause the slides"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg></button></div>
+  </section></div>
+  <section id="band"><p class="front rvp"><span class="rv" id="bandT" style="display:block"></span></p></section>
+  <section id="light"><div class="front cc rvp"><h2 class="rv" id="lightH"></h2><p class="copy rv" id="lightP"></p></div><p class="front" id="word" aria-hidden="true"></p></section>
+  <section id="pin"><div></div></section>
+</div>
+<div id="over">
+  <p id="t3"></p>
+  <div id="labs"></div>
+  <div id="cta"><h2></h2><p><a class="pill" target="_blank" rel="noopener">Order on WhatsApp</a><button class="pill" id="again"></button></p></div>
+</div>
+<section id="range">
+  <div id="fam">
+  <div id="plate"><img src="assets/lineup.webp" alt="Birthday, photo, wedding, kids and fruit cakes on purple plinths"><img src="assets/hero.webp" alt="Chocolate drip cake"><div class="tag" style="left:9.66%;top:49.8%"><span>BIRTHDAY</span><i></i></div><div class="tag" style="left:27.98%;top:42.0%"><span>PHOTO</span><i></i></div><div class="tag" style="left:41.28%;top:50.0%"><span>CHOCOLATE</span><i></i></div><div class="tag" style="left:56.75%;top:26.3%"><span>WEDDING</span><i></i></div><div class="tag" style="left:73.34%;top:55.2%"><span>KIDS</span><i></i></div><div class="tag" style="left:88.87%;top:43.1%"><span>FRUIT</span><i></i></div></div>
+    <div id="dim"></div>
+    <p class="say">Meet the rest<br>of the family.</p>
+    <p class="say">Someone’s<br>a year older.</p>
+    <p class="say">Someone wants<br>to remember this.</p>
+    <p class="say">Two people<br>said yes.</p>
+    <p class="say">Someone asked<br>for stars.</p>
+    <p class="say">Someone said<br>no chocolate.</p>
+    <div class="say end"><h2>A cake for<br>every occasion.</h2><a class="btn fill" href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order a cake <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+  </div>
+</section>
+<section class="sc lit" id="inside" style="--n:3.8" aria-label="What goes in">
+  <div class="st cloth">
+    <div class="say" data-at=".45"><h2>Here’s what<br>does go in.</h2><p>Sponges, creams and fillings from scratch, in our own kitchen.</p><a class="btn ink" href="how-it-works.html#scratch">See how we make it <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+    <ul id="trays"><li><img src="assets/maker/tray-vanilla.webp" alt="">Our own sponge</li><li><img src="assets/maker/tray-i-white.webp" alt="">Our own cream</li><li><img src="assets/maker/tray-strawberry.webp" alt="">Real fruit</li><li><img src="assets/maker/tray-f-chocolate.webp" alt="">Van Houten chocolate</li></ul>
+    <div class="pane pl"></div>
+    <div class="pane pr"><div class="hero-copy"><p class="lbl">What’s in all of them?</p><h2 class="big"><span>NOT ONE</span> <span>EGG</span></h2><p class="copy">Every cake we bake is 100% eggless.</p></div></div>
+    <canvas class="film" aria-hidden="true"></canvas>
+  </div>
+</section>
+
+<section id="make" aria-label="Make your own cake">
+  <div id="mk"></div>
+  <div id="mk-held" aria-hidden="true"></div>
+  <svg id="mk-glove" viewBox="0 0 58 62" data-s="open" aria-hidden="true" fill="#F07AA6" stroke="#8E1F52" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+    <g class="g-o"><path d="M17 58c-1-7-5-11-9-17-3-4-6-8-3-10s6 0 9 4V14c0-5 7-5 7 0v12-18c0-5 7-5 7 0v18-15c0-5 7-5 7 0v17-11c0-5 7-5 7 0v22c0 8-3 12-4 19z"/><path d="M16 52h23" fill="none"/></g>
+    <g class="g-p"><path d="M17 58c-1-6-5-9-8-14-3-4-5-8-2-10s6 0 9 4V12c0-5 7-5 7 0v16c0-4 7-4 7 0v2c0-4 7-4 7 0v2c0-4 6-4 6 1v7c0 8-3 12-4 18z"/><path d="M16 52h23M30 30v6M37 32v5" fill="none"/></g>
+    <g class="g-g"><path d="M17 58c-1-6-6-9-8-15-2-6 0-11 5-12v-4c0-5 7-5 8-1 1-4 7-4 8 0 1-4 7-3 7 1 1-3 6-2 6 2v11c0 8-3 12-4 18z"/><path d="M16 52h23M22 27v7M30 27v7M37 28v7M14 31c4 0 8 3 8 8" fill="none"/></g>
+  </svg>
+</section>
+
+<section id="occasion" aria-label="What the cake is for">
+  <div id="oc"></div>
+  <div id="mk-co" hidden></div>
+</section>
+
+<section id="party" aria-label="The cake goes home">
+  <div id="table">
+    <div id="night"></div>
+    <canvas id="fx-b" class="fx" aria-hidden="true"></canvas>
+    <div id="pbox" class="pbox" aria-hidden="true"></div>
+    <div id="glow"></div>
+    <canvas id="fx-f" class="fx" aria-hidden="true"></canvas>
+    <div id="torch"></div>
+    <div id="finder"></div>
+    <div id="snap" aria-hidden="true" hidden></div>
+    <div id="flash"></div>
+    <!-- the words are in assets/scenes.js, one set for each occasion -->
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+    <p class="say"></p>
+  </div>
+</section>
+
+<section class="sc dark" id="cab" style="--n:3.8" aria-label="Getting your cake">
+  <div class="st"><canvas class="film" aria-hidden="true"></canvas>
+    <div class="say" data-at="-.04 .3"><h2>Want one<br>at your place?</h2></div>
+    <div class="say" data-at=".35 .64"><h2>Pick it up. Or<br>we’ll book a cab.</h2><p>To Chandigarh, Mohali, Panchkula or Zirakpur.</p></div>
+    <div class="say" data-at=".69"><h2>You pay the cab<br>at your door.</h2><a class="btn fill" href="how-it-works.html#pickup">Pickup, cabs and payment <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+    <div id="car" class="shot" aria-hidden="true"><img src="assets/pages/cab.webp" alt="" loading="lazy"><img class="wh" src="assets/pages/wheel.webp" alt="" loading="lazy"><img class="wh" src="assets/pages/wheel.webp" alt="" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="sc dark" id="office" style="--n:4;--glow2:#7A2A5C" aria-label="Cakes for your team">
+  <div class="st"><canvas class="film" aria-hidden="true"></canvas>
+    <div class="say" data-at="-.05 .24"><h2>Now, enough<br>for the office.</h2></div>
+    <div class="say" data-at=".29 .56"><h2>Every birthday,<br>every month.</h2><p>Send us your team’s list once. Each cake is ready on the day.</p></div>
+    <div class="say" data-at=".62"><h2>Your name<br>on the box.</h2><p>Hampers, bulk orders and shop supply too.</p>
+      <label id="brand-l">Try it with yours<input id="brand" type="text" maxlength="22" placeholder="Your company" autocomplete="organization"></label>
+      <a class="btn fill" href="corporate.html#plan">See it for your team <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a></div>
+    <div class="shot" aria-hidden="true"><img src="assets/pages/box-blank.webp" alt="" loading="lazy"><div class="warp"><span class="brand"></span></div></div>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="v-main">
+    <h2 class="h">Good thing we<br>open at 10.</h2>
+    <p class="p">Every day, until 10 at night. Tell us the day and who it’s for. We’ll take it from there.</p>
+    <a class="btn fill v-wa" href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener">Order on WhatsApp <svg viewBox="0 0 22 12" aria-hidden="true"><path d="M0 6h20M15 1l5 5-5 5"/></svg></a>
+    <a class="v-tel" href="tel:+918874388780">+91 88743 88780</a>
+  </div>
+  <dl>
+    <div><dt>Pick up</dt><dd>CAPA, Sector 35, Chandigarh. 10am to 10pm, every day<br><a href="https://www.google.com/maps/search/?api=1&amp;query=CakeUncle+Academy+of+Pastry+Arts+Sector+35+Chandigarh" target="_blank" rel="noopener">Get directions</a></dd></div>
+    <div><dt>How it works</dt><dd><a href="how-it-works.html">What goes in, delivery and payment</a><br><a href="corporate.html">Corporate and bulk orders</a></dd></div>
+    <div><dt>Write</dt><dd><a href="mailto:cakeunclechd@gmail.com">cakeunclechd@gmail.com</a><br><a href="https://www.instagram.com/cakeunclechd/" target="_blank" rel="noopener">@cakeunclechd on Instagram</a></dd></div>
+    <div><dt>We also bake</dt><dd>Anniversary, theme, fondant, butter cream and vegan cakes, mini cakes and cupcakes. Made by the team behind <a href="https://capacollege.in/" target="_blank" rel="noopener">CakeUncle Academy of Pastry Arts</a></dd></div>
+  </dl>
+</section>
+</main>
+<a id="chat" href="https://wa.me/918874388780?text=Hi%20Cake%20Uncle%2C%20I%27d%20like%20to%20order%20a%20cake." target="_blank" rel="noopener" aria-label="Chat with Cake Uncle on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.6 20.4l1.200-4.300A8.600 8.600 0 1 1 8 19.300z"/><path d="M9 7.600c-.9.500-1.200 1.500-.8 2.600.9 2.500 2.700 4.300 5.300 5.200 1.100.4 2.200 0 2.600-1l-2-1.300-1 .9c-1.300-.6-2.200-1.500-2.700-2.700l.8-1z"/></svg></a>
+<script src="assets/arrive.js?v=2"></script>
+<script>
+(() => {
+"use strict";
+/* ================= THE CAKES: everything that makes one story different from the next =================
+   clips   film files in assets/ (transparent frames; "-s" versions are the smaller phone ones)
+   intro   film seconds that play by themselves when the slide arrives; rest is where it stops
+   pre     [scroll, clip, second] up to the pinned part; scroll is in screen heights
+   pin     [progress 0-1, clip, second] in the pinned part
+   land / port  camera on wide / tall screens: [scroll, screen x, film x placed there, y shift, size]
+   blend   the clip whose frames are cross-faded (slow liquids only; fast objects would look doubled)
+   stretch clips whose top edge is carried up to the screen top, from this second on (pours and piping) */
+const CAKES = [
+  { id: "chocolate", clips: ["chocolate-1", "chocolate-2", "chocolate-3"], intro: 4.2, rest: [0, 4.2],
+    pre: [[0, 1, 0], [.98, 1, 2], [1.6, 1, 2.25], [2.7, 1, 4.2]],
+    pin: [[0, 1, 4.2], [.3, 1, 4.2], [.3, 2, 0], [.84, 2, 2.8], [1, 2, 3.3]],
+    land: [[0, .27, .5, -.05, 1.22], [1, .4, .5, -.05, 1.22], [1.7, .41, .5, -.05, 1.22], [2.3, .44, .5, .02, .95], [3.05, .47, .5, .02, .95], [3.55, .68, .5, -.05, 1.25]],
+    port: [[0, .5, .5, .085, 1.1], [1, .5, .5, .05, 1.1], [1.7, .5, .5, .05, 1.1], [2.3, .34, .5, .04, .64], [3.05, .34, .5, .04, .64], [3.4, .5, .5, .1, 1.2]],
+    stretch: { 1: 0, 2: 0 },
+    chapters: ["Chocolate drip", "Layer by layer", "The pour", "Yours"],
+    band: "Sponge, cream,<br>strawberries.<br>Then again.", head: "Layers", text: "Soft vanilla sponge, whipped cream to the edge and strawberries all the way round.",
+    word: "LAYERS", title: "Now, the pour.", cta: "Save me<br>a slice.", order: "Chocolate drip cake",
+    labels: [["Piped cream", .606, .092], ["Vanilla sponge", .623, .224], ["Strawberries", .612, .561], ["Whipped cream", .624, .665]],
+    css: { band: "#1D0C24", light: "#F9CFDC", lightHi: "#FDE6ED", onLight: "#2A1033", word: "#8A1F52", deep: "#170A1C", glow: "#4A1B55", accent: "#F7A8C4" } },
+  { id: "strawberry", clips: ["strawberry-1", "strawberry-2"], intro: 0, rest: [0, 0], sway: [.370, .487],
+    pre: [[0, 0, 0], [.12, 0, 1], [.33, 0, 1.85], [.98, 0, 2.4], [1.25, 0, 3], [1.6, 0, 3.62], [1.735, 0, 3.75], [2.77, 0, 6.12]],
+    pin: [[0, 1, 0], [.32, 1, .8], [.8, 1, 2.6], [1, 1, 4.16]],
+    land: [[0, .27, .369, 0, 1], [.95, .4, .4, 0, 1], [1.25, .44, .5, 0, 1], [2.85, .5, .5, 0, 1], [3.35, .6, .54, 0, 1]],
+    port: [[0, .5, .369, .17, .9], [.25, .5, .369, .12, .95], [.5, .5, .36, 0, 1.44], [.98, .76, .43, 0, 1.44], [1.2, .79, .48, 0, 1.44], [1.42, .72, .5, 0, 1.44], [1.75, .5, .5, 0, 1.3], [2.77, .5, .5, .06, 1], [3.6, .5, .54, .06, .66]],
+    zoom1: .717, stretch: { 0: 2.75 }, blend: 0,
+    chapters: ["Strawberry", "Coulis and cream", "The slice", "Yours"],
+    band: "Ruby. Velvety.<br>Unreasonably<br>luscious.", head: "Cream", text: "Silky whipped cream meets strawberry coulis and a tender sponge.",
+    word: "RAPTURE", title: "Shortcake.", cta: "Pour<br>into it.", order: "Strawberry shortcake",
+    css: { band: "#1e0708", light: "#F7E5D9", lightHi: "#FBEEE5", onLight: "#2A0E0C", word: "#8A2520", deep: "#170707", glow: "#5a1315", accent: "#E9A58C" } },
+  { id: "black-forest", clips: ["forest-1", "forest-2"], intro: 2.72, rest: [0, 2.72],
+    pre: [[0, 0, 2.72], [.06, 0, 3], [.06, 1, 0], [1.05, 1, 1.5], [1.35, 1, 1.8], [1.95, 1, 2.8], [2.77, 1, 4.6]],
+    pin: [[0, 1, 4.6], [.05, 1, 4.8], [.36, 1, 5.9], [.6, 1, 6.6], [1, 1, 7.9]],
+    land: [[0, .27, .5, -.05, 1.25], [1, .39, .5, -.05, 1.25], [2.77, .45, .5, -.05, 1.25], [3.7, .67, .5, -.05, 1.3]],
+    port: [[0, .5, .5, .085, 1.1], [1, .5, .5, .05, 1.1], [2.77, .5, .5, .07, 1.1], [3.1, .43, .5, .07, .84], [3.55, .43, .5, .07, .84], [4, .5, .5, .1, 1.15]],
+    chapters: ["Black Forest", "Curls and cherries", "First slice", "Yours"],
+    band: "Dark sponge.<br>White cream.<br>Red cherries.", head: "Curls", text: "Chocolate shavings whirl in, then a cherry lands on every slice.",
+    word: "CHERRIES", title: "First slice.", cta: "Make it<br>snow.", order: "Black Forest cake",
+    css: { band: "#0B1F1B", light: "#E9B4B2", lightHi: "#F3CFCB", onLight: "#2B0A10", word: "#7D0F22", deep: "#081714", glow: "#1C4A3E", accent: "#F0A7A6" } }
+];
+const LIGHT = 1.58, PIN = 2.77, PIN_LEN = 1.3, P_MAX = 1.17, FPS = 25, SLIDE_MS = 1000, HOLD_MS = 7500;
+
+const $ = q => document.querySelector(q), $$ = q => [...document.querySelectorAll(q)];
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
+const ramp = (x, a, b) => clamp((x - a) / (b - a)), smooth = t => t * t * (3 - 2 * t);
+const inOut = t => t < .5 ? 8 * t ** 4 : 1 - (-2 * t + 2) ** 4 / 2;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const root = document.documentElement, body = document.body;
+const cv = $("#stage"), ctx = cv.getContext("2d"), over = $("#over"), side = $("#side"), rail = $("#rail"), word = $("#word");
+const LATER = [["#range", "The family"], ["#inside", "What goes in"], ["#make", "Your turn"], ["#occasion", "The occasion"], ["#party", "Going home"], ["#cab", "Getting yours"], ["#office", "For your team"], ["#visit", "The shop"]].map(([q, t]) => [$(q), t]);
+const slides = $$(".slide"), tabs = $$("#tabs [data-go]"), t3 = $("#t3"), cta = $("#cta"), labs = $("#labs"), play = $("#play"), nav = $("#nav"), tabBox = $("#tabs"), navR = $(".nr"), bandF = $("#band .front"), lightF = $("#light .cc");
+
+/* ================= layout ================= */
+const AR = window.__arrive;                                  // the opening film; A is where it ends and the slider begins
+let W = 0, H = 0, D = 1, A = 0, covered = false, skipped = false, pt = false, dirty = true;
+function layout() {
+  const w = root.clientWidth, h = Math.min(innerHeight, root.clientHeight || innerHeight);   // innerHeight alone can read too tall while a phone is still loading
+  const port = innerWidth <= 820 || (h > innerWidth && innerWidth <= 1100);
+  if (w !== W || !port || Math.abs(h - H) > 120) H = h;      // a phone's address bar must not make the page jump
+  W = w; pt = port; if (!pt) $$("#tabs,.hero-copy").forEach(el => el.style.opacity = ""); root.classList.toggle("pt", pt); root.style.setProperty("--H", H + "px"); A = AR.layout(W, H);
+  D = Math.min(devicePixelRatio || 1, 2, 2560 / Math.max(W, H));
+  cv.width = Math.round(W * D); cv.height = Math.round(H * D); dirty = true;
+}
+
+/* ================= films ================= */
+const V = "?v=2";                                             // change this when a film file changes, so browsers fetch the new one
+const small = Math.min(innerWidth, innerHeight) <= 820 && innerWidth <= 1100;
+const films = {};                                             // name -> { at, buf, base, n }
+const cache = new Map(), pending = new Set(), LRU = small ? 40 : 56;
+let inUse = new Set();
+const loading = {};
+const loadFilm = name => loading[name] ||= fetch(`assets/${name}${small ? "-s" : ""}.frames${V}`).then(r => {
+  if (!r.ok) throw new Error("HTTP " + r.status); return r.arrayBuffer();
+}).then(buf => {
+  const n = new DataView(buf).getUint32(0, true), { at, fps } = JSON.parse(new TextDecoder().decode(new Uint8Array(buf, 4, n)));
+  films[name] = { at, fps: fps || FPS, buf, base: 4 + n }; dirty = true;
+}).catch(e => { delete loading[name]; console.warn("Film " + name + " did not load:", e.message); });
+/* intro first, then the rest of that cake */
+const loadCake = (i, all = true) => loadFilm(CAKES[i].clips[0]).then(() => all && Promise.all(CAKES[i].clips.map(loadFilm)));
+
+function want(name, i) {
+  const f = films[name]; if (!f || i < 0 || i >= f.at.length) return null;
+  const id = name + ":" + i, hit = cache.get(id);
+  if (hit) { cache.delete(id); cache.set(id, hit); return hit; }
+  if (!pending.has(id) && pending.size < 14) {
+    pending.add(id); const [o, n] = f.at[i];
+    createImageBitmap(new Blob([new Uint8Array(f.buf, f.base + o, n)], { type: "image/webp" })).then(b => {
+      cache.set(id, b); dirty = true;
+      for (const [k, old] of cache) { if (cache.size <= LRU) break; if (k !== id && !inUse.has(old)) { cache.delete(k); old.close(); } }
+    }).catch(() => {}).finally(() => pending.delete(id));
+  }
+  return null;
+}
+const posters = CAKES.map(c => { const im = new Image(); im.onload = () => dirty = true; im.src = `assets/${c.id}-poster.webp`; return im; });
+const lastGood = CAKES.map(() => null);
+
+/* Pictures for a moment of a film: [{ img, a }], falling back to the nearest one we have, then the poster. */
+function pictures(c, clip, t, dir) {
+  const cake = CAKES[c], name = cake.clips[clip], f = films[name];
+  if (f) {
+    const x = clamp(t * f.fps, 0, f.at.length - 1), mix = cake.blend === clip, i = mix ? Math.floor(x) : Math.round(x), m = mix ? x - i : 0;
+    const A = want(name, i), B = m > .02 ? want(name, i + 1) : null;
+    for (let j = 1; j <= 7; j++) want(name, i + dir * j);
+    want(name, i - dir); want(name, i - dir * 2);
+    if (x > f.at.length - 9 && cake.clips[clip + 1]) for (let j = 0; j < 4; j++) want(cake.clips[clip + 1], j);
+    if (A) return lastGood[c] = B ? [{ img: A, a: 1 - m }, { img: B, a: m }] : [{ img: A, a: 1 }];
+    for (let j = 1; j < 13; j++) { const n = cache.get(name + ":" + (i - j)) || cache.get(name + ":" + (i + j)); if (n) return lastGood[c] = [{ img: n, a: 1 }]; }
+    if (lastGood[c] && lastGood[c].every(l => l.img.width > 0)) return lastGood[c];
+  }
+  const p = posters[c]; return p.complete && p.naturalWidth && showPoster(c) ? [{ img: p, a: 1 }] : [];
+}
+
+/* ================= the story clock ================= */
+const along = (map, x) => {                                   // piecewise map -> [clip, second]
+  for (let i = map.length - 1; i > 0; i--) if (x >= map[i - 1][0] && (x < map[i][0] || i === map.length - 1)) {
+    const a = map[i - 1], b = map[i]; if (a[1] !== b[1]) return [b[1], b[2]];
+    return [a[1], lerp(a[2], b[2], ramp(x, a[0], b[0]))];
+  }
+  return [map[0][1], map[0][2]];
+};
+const camera = (keys, s) => {
+  let i = 1; while (i < keys.length - 1 && s > keys[i][0]) i++;
+  const a = keys[i - 1], b = keys[i], t = smooth(ramp(s, a[0], b[0])); return [1, 2, 3, 4].map(k => lerp(a[k], b[k], t));
+};
+const pinned = s => clamp((s - PIN) / PIN_LEN * P_MAX, 0, P_MAX);
+function moment(c, s, now) {
+  const k = CAKES[c];
+  if (s <= .002) {
+    if (!k.intro || introDone[c]) return k.rest;
+    const t = introAt[c] ? (now - introAt[c]) / 1000 : 0;
+    if (t >= k.intro) { introDone[c] = true; return k.rest; }
+    return [0, Math.max(0, t)];
+  }
+  introDone[c] = true;
+  if (reduced) return s < .98 ? k.rest : s < PIN ? along(k.pre, s < 2 ? 1.5 : PIN - .01) : along(k.pin, pinned(s) > .9 ? 1 : 0);
+  return s < PIN ? along(k.pre, s) : along(k.pin, Math.min(1, pinned(s)));
+}
+
+/* ================= slider ================= */
+let cur = 0, prev = -1, dirn = 1, slideAt = -1e9, sliding = false, auto = !reduced, holdFrom = 0, born = performance.now();
+const introAt = CAKES.map(() => 0), introDone = CAKES.map(() => reduced);
+const showPoster = c => { if (performance.now() - born > 1500) introDone[c] = true; return introDone[c]; };   // slow line: show the finished picture instead of waiting
+
+function dress(c) {
+  const k = CAKES[c];
+  $$(".hero-copy").forEach(el => el.style.opacity = "");
+  for (const v in k.css) root.style.setProperty("--" + v, k.css[v]);
+  $("#bandT").innerHTML = k.band; $("#lightH").textContent = k.head; $("#lightP").textContent = k.text;
+  word.textContent = k.word; word.style.setProperty("--n", Math.max(6.4, k.word.length));
+  t3.textContent = k.title; $("#cta h2").innerHTML = k.cta;
+  $("#cta a").href = "https://wa.me/918874388780?text=" + encodeURIComponent(`Hi Cake Uncle, I'd like to order the ${k.order}.`);
+  $("#again").textContent = "Next: " + CAKES[(c + 1) % CAKES.length].chapters[0];
+  labs.innerHTML = (k.labels || []).map(l => `<div class="lab"><i></i><span>${l[0]}</span></div>`).join("");
+  slides.forEach((el, i) => { el.classList.toggle("on", i === c); el.inert = i !== c; });
+  tabs.forEach((b, i) => { b.classList.toggle("on", i === c); b.setAttribute("aria-current", i === c); });
+  railN = -1; dirty = true;
+}
+function go(n, d) {
+  n = (n + CAKES.length) % CAKES.length; if (n === cur || sliding) return;
+  slides.forEach(el => el.classList.remove("out"));
+  prev = cur; cur = n; dirn = d || (n > prev ? 1 : -1); slides[prev].classList.add("out");
+  introDone[n] = reduced; introAt[n] = 0; born = slideAt = performance.now(); sliding = true;
+  loadCake(n, !auto); dress(n); if (!auto) try { history.replaceState(null, "", "#" + CAKES[n].id); } catch (e) {}
+}
+const setAuto = on => { auto = on; holdFrom = performance.now(); play.setAttribute("aria-label", on ? "Pause the slides" : "Play the slides"); play.querySelector("path").setAttribute("d", on ? "M2 1h3v10H2zM7 1h3v10H7z" : "M2 1l9 5-9 5z"); tabs.forEach(b => b.firstChild.style.transform = ""); };
+const pick = (n, d) => { setAuto(false); go(n, d); };
+tabs.forEach((b, i) => b.onclick = () => pick(i));
+$("#next").onclick = () => pick(cur + 1, 1); $("#prev").onclick = () => pick(cur - 1, -1);
+play.onclick = () => setAuto(!auto);
+$("#hero").addEventListener("keydown", e => { if (e.key === "ArrowRight") pick(cur + 1, 1); if (e.key === "ArrowLeft") pick(cur - 1, -1); });
+let touch = null;
+$("#hero").addEventListener("touchstart", e => touch = [e.touches[0].clientX, e.touches[0].clientY], { passive: true });
+$("#hero").addEventListener("touchend", e => { if (!touch) return; const x = e.changedTouches[0].clientX - touch[0], y = e.changedTouches[0].clientY - touch[1]; touch = null; if (Math.abs(x) > 45 && Math.abs(x) > 1.5 * Math.abs(y)) pick(cur + (x < 0 ? 1 : -1), x < 0 ? 1 : -1); }, { passive: true });
+$("#again").onclick = () => { setAuto(false); jump(A); sView = 0; go(cur + 1, 1); };
+
+/* the two halves travel in opposite directions; on tall screens they go sideways */
+function halves(e) {
+  const mv = (el, v, flip) => el.style.transform = v ? (pt ? `translateX(${v * flip * 100}%)` : `translateY(${v * flip * 100}%)`) : "";
+  slides.forEach((el, i) => {
+    const v = i === cur ? (1 - e) * dirn : i === prev && sliding ? -e * dirn : 0;
+    mv(el.children[0], v, 1); mv(el.children[1], v, -1);
+  });
+}
+
+/* ================= drawing ================= */
+function box(c, clip, s) {
+  const k = CAKES[c]; let [X, fx, dy, sc] = camera(pt ? k.port : k.land, s);
+  if (clip === 1 && k.zoom1) sc *= lerp(k.zoom1, 1, smooth(ramp(s, PIN, PIN + .45)));    // the second film starts closer: match sizes at the join
+  const w = (pt ? .7 * H * 16 / 9 : Math.max(W, H * 16 / 9)) * sc, h = w * 9 / 16;
+  return { x: X * W - fx * w, y: H * (.5 + dy) - h / 2, w, h };
+}
+function paint(c, s, now, ox, oy, dir) {
+  const k = CAKES[c], [clip, t] = moment(c, s, now), pics = pictures(c, clip, t, dir); if (!pics.length) return;
+  let { x, y, w, h } = box(c, clip, s); x += ox; y += oy; y = Math.round(y * D) / D; h = Math.round(h * D) / D;   // whole pixels, so the extended edges meet cleanly
+  const S = pics.length > 1 ? "lighter" : "source-over";
+  ctx.save(); ctx.scale(D, D);
+  if (k.sway && s < .1 && !reduced) { const px = x + k.sway[0] * w, py = y + k.sway[1] * h; ctx.translate(px, py); ctx.rotate(8 * Math.PI / 180 * Math.sin(now * 2 * Math.PI / 4400) * (1 - s / .1)); ctx.translate(-px, -py); }
+  const st = k.stretch && k.stretch[clip] !== undefined && t >= k.stretch[clip];
+  for (const { img, a } of pics) {
+    inUse.add(img); ctx.globalAlpha = a; ctx.globalCompositeOperation = S;
+    ctx.drawImage(img, x, y, w, h);
+    if (k.sway && clip === 0 && t > .9 && t < 2.6 && y + h < H) ctx.drawImage(img, 0, img.height - 2, img.width, 1, x, y + h, w, H - y - h + 1);   // the falling coulis carries on down
+    if (st && y > 0) ctx.drawImage(img, 0, 1, img.width, 1, x, oy, w, y - oy);
+  }
+  if (y > 1 && !st) {                                          // things that fall in from above fade in at the film's top edge
+    ctx.globalAlpha = 1; ctx.globalCompositeOperation = "destination-out"; const g = ctx.createLinearGradient(0, y, 0, y + h * .09); g.addColorStop(0, "#000"); g.addColorStop(1, "#0000"); ctx.fillStyle = g; ctx.fillRect(x, y - 1, w, h * .09 + 1);
+  }
+  ctx.restore();
+}
+
+/* ================= per-frame ================= */
+let sView = 0, lastS = -1, lastKey = "", railN = -1, railTimer = 0;
+const show = (el, o) => { el.style.opacity = o; };
+function ui(s) {
+  const p = pinned(s), y = s > PIN + PIN_LEN ? -(s - PIN - PIN_LEN) * H : 0, f = reduced ? (a, b) => +(p >= b) : (a, b) => ramp(p, a, b);
+  const tf = y ? `translateY(${y}px)` : ""; cv.style.transform = over.style.transform = tf; side.style.transform = tf;
+  const lb = CAKES[cur].labels;
+  if (lb) {
+    const o = smooth(ramp(s, PIN - .1, PIN + .02)) * (1 - f(.24, .3)), b = box(cur, 1, s), end = pt ? .66 * W : b.x + .685 * b.w;
+    [...labs.children].forEach((el, i) => { const x = b.x + lb[i][1] * b.w + 8; el.style.cssText = `left:${x}px;top:${b.y + lb[i][2] * b.h}px;opacity:${o}`; el.firstChild.style.width = Math.max(14, end - x) + "px"; });
+  }
+  show(t3, f(.32, .41) * (1 - f(.82, .87)));
+  const c = f(.92, 1.1); show(cta, c); cta.style.visibility = c > 0 ? "visible" : "hidden"; cta.classList.toggle("on", c > .5);
+  const top = y => smooth(ramp(y, 10, 120));                    // copy melts away before it reaches the header
+  show(word, (reduced ? +(s > 1.7) : ramp(s, 1.62, 1.735)) * top((LIGHT + .655 - s) * H - word.offsetHeight * .3));
+  if (pt) { show(tabBox, 1 - ramp(s, .06, .2)); show(slides[cur].querySelector(".hero-copy"), 1 - ramp(s, .1, .26)); }
+  show(bandF, top((1.05 - s) * H)); show(lightF, top((LIGHT + (pt ? .08 : .163) - s) * H));
+  if (Math.abs(s - lastS) > .0005) navR.classList.toggle("away", s > lastS && s > .08 && s < PIN + PIN_LEN + 1);
+  nav.classList.toggle("solid", s > PIN + PIN_LEN + .95);
+  show(side, ramp(s, PIN - .15, PIN)); side.firstChild.style.top = p / P_MAX * 100 + "%";
+  // which colour is behind the fixed bits
+  const lt = (LIGHT - s) * H, ct = (PIN - s) * H, onLight = v => lt <= v && v < ct, heroEnd = (1 - s) * H;
+  body.classList.toggle("dk-l", !covered && (onLight(34) || (!pt && heroEnd > 34)));
+  body.classList.toggle("dk-r", onLight(34)); body.classList.toggle("dk-m", !covered && (onLight(H / 2) || (!pt && heroEnd > H / 2)));
+  const Y = s * H + A, later = LATER.findLastIndex(([q]) => Y > q.offsetTop - H * .5), n = later >= 0 ? 4 + later : s < 1.08 ? 0 : s < 2.27 ? 1 : p < .92 ? 2 : 3;
+  const past = n > 3 && LATER[n - 4][0], prog = past ? (Y - past.offsetTop + H * .5) / past.offsetHeight : 0; if (past && past.id === "party") body.classList.toggle("dk-m", !past.classList.contains("dark")); if (past && past.id !== "party") body.classList.toggle("dk-m", past.id === "inside");
+  rail.firstElementChild.nextElementSibling.firstChild.style.height = 100 * clamp([s / 1.08, (s - 1.08) / 1.19, (s - 2.27) / (.5 + .92 * PIN_LEN / P_MAX), (p - .92) / (P_MAX - .92)][n] ?? prog, .08, 1) + "%";
+  rail.style.opacity = past && /make|occasion/.test(past.id) ? 0 : 1;
+  if (n !== railN) { const b = rail.firstElementChild; clearTimeout(railTimer); b.style.opacity = 0; railN = n; railTimer = setTimeout(() => { b.textContent = CAKES[cur].chapters[n] || LATER[n - 4][1]; b.style.opacity = 1; }, 180); }
+}
+
+/* smooth wheel, as in the brief: the page eases toward a target */
+let target = scrollY, pos = scrollY, wheeling = false, last = performance.now();
+const maxY = () => root.scrollHeight - innerHeight;
+if (!reduced) addEventListener("wheel", e => {
+  if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; e.preventDefault();
+  if (!wheeling) target = pos = scrollY; wheeling = true;
+  target = clamp(target + e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? innerHeight : 1), 0, maxY());
+}, { passive: false });
+for (const ev of ["pointerdown", "touchstart", "keydown"]) addEventListener(ev, () => wheeling = false, { passive: true });
+/* glide to a section; part: how far into it, as a share of its length */
+window.__to = (q, part = 0) => { const el = $(q), y = Math.min(maxY(), q === "#hero" ? A : el.offsetTop + el.offsetHeight * part); if (reduced) return jump(y); pos = scrollY; target = y; wheeling = true; };
+const jump = y => { wheeling = false; scrollTo({ top: y, behavior: "instant" }); };
+
+function tick(now) {
+  const dt = Math.min(64, now - last); last = now;
+  if (wheeling) { pos += (target - pos) * (1 - .9 ** (dt / 16.67)); if (Math.abs(target - pos) < .5) { pos = target; wheeling = false; } scrollTo({ top: pos, behavior: "instant" }); }
+  const Yp = wheeling ? pos : scrollY, raw = Math.max(0, (Yp - A) / H), was = covered; covered = AR.tick(Yp, dt); if (covered !== was) { body.classList.toggle("arriving", covered); $("#hero").inert = covered; railN = -1; holdFrom = now; if (skipped && !covered) { skipped = false; $("#next").focus({ preventScroll: true }); } } if (covered) born = now; sView = reduced || Math.abs(raw - sView) < .0004 ? raw : sView + (raw - sView) * (1 - .65 ** (dt / 16.67));
+  const s = sView, dir = s < lastS ? -1 : 1;
+
+  let e = 1;
+  if (sliding) { e = reduced ? 1 : inOut(clamp((now - slideAt) / SLIDE_MS)); halves(e); dirty = true; if (e >= 1) { sliding = false; slides.forEach(el => el.classList.remove("out")); halves(1); holdFrom = now; } }
+  if (!covered && !introAt[cur] && films[CAKES[cur].clips[0]] && (!sliding || e > .55)) introAt[cur] = now;
+  if (auto) {
+    if (covered || s > .02 || document.hidden) holdFrom = now;
+    const q = films[CAKES[cur].clips[0]] ? clamp((now - holdFrom) / HOLD_MS) : 0; tabs.forEach((b, i) => b.firstChild.style.transform = `scaleX(${i === cur && !sliding ? q : 0})`);
+    if (q >= 1 && !sliding) go(cur + 1, 1);
+  } else if (!sliding) tabs.forEach((b, i) => b.firstChild.style.transform = `scaleX(${+(i === cur)})`);
+
+  const live = s <= .002 && !introDone[cur] || (CAKES[cur].sway && s < .1 && !reduced);
+  const gone = s > PIN + PIN_LEN + 1;
+  if ((dirty || live || s !== lastS) && !gone) {
+    dirty = false; inUse = new Set(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (sliding) { const a = -e * dirn, b = (1 - e) * dirn; paint(prev, 0, now, pt ? a * W : 0, pt ? 0 : a * H, dir); ctx.setTransform(1, 0, 0, 1, 0, 0); paint(cur, 0, now, pt ? b * W : 0, pt ? 0 : b * H, dir); }
+    else paint(cur, s, now, 0, 0, dir);
+  }
+  if (gone) cv.style.visibility = over.style.visibility = "hidden"; else cv.style.visibility = over.style.visibility = "";
+  if (s !== lastS || railN < 0 || dirty) ui(s);
+  lastS = s; requestAnimationFrame(tick);
+}
+
+/* ================= menu, links, reveals ================= */
+const menu = $("#menu"), panel = $("#panel"), openMenu = on => { panel.hidden = !on; menu.setAttribute("aria-expanded", on); };
+menu.onclick = () => openMenu(panel.hidden);
+addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { openMenu(false); menu.focus(); } });
+document.addEventListener("click", e => {
+  if (!e.target.closest("#menu")) openMenu(false);
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault();
+  const y = a.hash === "#top" ? 0 : $(a.hash).offsetTop; jump(y); sView = Math.max(0, y - A) / H; dirty = true;
+});
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -12% 0px" });
+$$(".rvp").forEach(el => io.observe(el));
+
+history.scrollRestoration = "manual"; scrollTo(0, 0);
+const first = CAKES.findIndex(c => "#" + c.id === location.hash); if (first > 0) { cur = first; setAuto(false); }
+if (small) setAuto(false);                                    // phones: swipe, and only download the cake being looked at
+if (first >= 0 && AR.on && performance.getEntriesByType("navigation")[0]?.type !== "reload") AR.off();   // a link to one cake opens on that cake
+/* links from the other pages, such as index.html#make, open on that section once the page has its full length */
+const land = y => { jump(y); sView = Math.max(0, y - A) / H; dirty = true; }, came = performance.getEntriesByType("navigation")[0]?.type;
+if (came === "navigate" && /^#(range|inside|make|occasion|cab|office|visit)$/.test(location.hash)) addEventListener("load", () => setTimeout(() => land($(location.hash).offsetTop), 60));
+/* coming back from another page returns to the same place in the story */
+try { const was = +sessionStorage.getItem("home-y"); if (came === "back_forward" && was) addEventListener("load", () => setTimeout(() => land(was), 60)); addEventListener("pagehide", () => sessionStorage.setItem("home-y", Math.round(scrollY))); } catch (e) {}
+$("#skip").onclick = () => { skipped = true; window.__to("#hero"); };
+layout(); dress(cur); halves(1); addEventListener("resize", layout); requestAnimationFrame(tick);
+document.fonts.ready.then(() => { if (!reduced) slides[cur].querySelectorAll("[data-rv]").forEach((el, i) => el.animate([{ opacity: 0, transform: "translateY(24px)" }, { opacity: 1, transform: "none" }], { duration: 1000, delay: 120 + i * 85, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" })); });
+loadCake(cur).then(() => { root.dataset.film = "ready"; if (!small) return loadCake((cur + 1) % 3, false).then(() => loadCake((cur + 2) % 3, false)).then(() => { root.dataset.film = "all"; }); });
+/* the rest of a cake's film downloads once the visitor shows interest in that cake */
+for (const ev of ["pointermove", "wheel", "keydown", "touchstart", "scroll"]) addEventListener(ev, () => loadCake(cur), { passive: true });
+window.__cakes = { go: pick, get state() { return { cur, s: sView, sliding, films: Object.keys(films), cached: cache.size }; } };
+})();
+</script>
+<script src="assets/maker.js?v=16"></script>
+<script src="assets/scenes.js?v=4"></script>
+<script src="assets/occasion.js?v=4"></script>
+<script src="assets/story.js?v=7"></script>
+<script src="assets/page.js?v=2"></script>
+<script src="assets/chapters.js?v=1"></script>
+</body>
+</html>

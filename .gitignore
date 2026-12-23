@@ -1,0 +1,9 @@
+# Only the site itself is published
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/how-it-works.html
+!/corporate.html
+!/assets/
+!/fonts/
